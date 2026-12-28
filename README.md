@@ -5,8 +5,7 @@ Predicting the State of Health (SOH) of a lithium-ion cell from NASA's battery a
 ![Dashboard](dashboard.png)
 
 ## Data
-NASA battery aging dataset, cell B0005, 168 discharge cycles. SOH dropped to 66.25% by the last cycle.
-
+Source: NASA PCoE battery dataset, via a Kaggle copy: https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset
 ## Models
 Linear, Ridge and Lasso regression, each tested with and without the time feature.
 
@@ -25,10 +24,11 @@ Linear, Ridge and Lasso regression, each tested with and without the time featur
 
 ## Limitations
 - The results come from a single cell, so they may not carry over to other batteries.
-- If the time feature is the discharge duration, it is closely tied to capacity, so the "without time" results are the more meaningful ones.
+- The data was split randomly, so the scores don't show how well the models forecast future cycles.
+- The time feature is the discharge duration, which is closely tied to capacity, so the "without time" results are a stricter test.
 
 ## Dashboard
 SOH degradation curve, actual vs predicted SOH, MAE comparison, a model results table, and selectors for the model and feature set.
 
 ## Tools
-Power BI, DAX
+Python, pandas, scikit-learn, Matplotlib, Power BI, DAX
